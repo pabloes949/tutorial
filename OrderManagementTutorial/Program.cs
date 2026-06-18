@@ -4,19 +4,19 @@
 //nie obowiązuje zasada 1 klasa na 1 plik - choć jest to dobrą praktyką
 //nazwa pliku nie musi odzwierciedlać nazwy klasy
 
-//klasa bez konstruktora - skrócony sposób definiowania pól
-//tzw. składnia object initializer
-// Student student1 = new Student
-// {
-//     Name = "Julia",
-//     Age = 20,
-//     Grades = new List<double>(){4.5, 3.5, 4, 5, 5}
-// };
+// klasa bez konstruktora - skrócony sposób definiowania pól
+// tzw. składnia object initializer
+//  Student student1 = new Student
+//  {
+//      Name = "Julia",
+//      Age = 20,
+//      Grades = new List<double>(){4.5, 3.5, 4, 5, 5}
+//  };
 //
-// //standardowe utworzenie instancji i deklaracja pól
-// Student student2 = new Student();
-// student2.Name = "Julia";
-// student2.Age = 20;
+//  //standardowe utworzenie instancji i deklaracja pól
+  // Student student2 = new Student();
+  // student2.Name = "Julia";
+  // student2.Age = 20;
 
 {
     //metody z parametrem out - przekazywanie wartości do parametru

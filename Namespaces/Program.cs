@@ -47,7 +47,6 @@ class Program
         /* klasa z innego napespace przy użyciu pełnej ścieżki
          * można zawsze odwołać się pełną nazwą
          */
-        //klasa z innego napespace przy użyciu pełnej ścieżki
         ShopSystem.Warehouse.Product product = new ShopSystem.Warehouse.Product("Laptop");
         product.Show();
 

@@ -33,7 +33,7 @@ public interface IBase<T>
     void Add(T item); //oznaczenie typu parametru
     IEnumerable<T> GetAll(); //oznaczenie typu elementu kolekcji
     
-    //metoda implementująca dany interfejst może przesłonić metody z implementowanego interfejsu
+    //klasa implementująca dany interfejst może przesłonić metody z implementowanego interfejsu
     //ale to trochę niecelowe i mylące - bo interfejsy służą rozszerzaniu kontraktu
     //jeśli interfejs przesłania metodę interfejsu nadrzędnego - metoda musi użyć słowa kluczowego new
 }
@@ -85,7 +85,7 @@ public interface IOrderService: IBase<Order>
     }
 
     //prywatna metoda
-    //służ tylko jako metoda pomocnicza dla innych metod z domyślną implementacją
+    //służy tylko jako metoda pomocnicza dla innych metod z domyślną implementacją
     //dostęp do prywatnych metod jest tylko wewnątrz interfejsu
     //prywatna metoda w interfejsie musi mieć body
     private string FormatLogMessage(Order order)

@@ -10,7 +10,7 @@
  */
 public class GenericRepository<T>
 {
-    private readonly List<T> _items = new List<T>();
+    private readonly List<T> _items = new() { };
 
     //zadeklarowaliśmy _items jako kolekcję elementów typu T
     //teraz do kolekcji dodajemy taki element typu T
@@ -64,7 +64,7 @@ public static class GenericHelper<T> where T : IComparable<T>
     }
 
     //ma własny typ generyczny U, niezależny od T klasy
-    public static U Min<U>(U a, U b) where U : IComparable<U>
+    public static U Min<U>(U a, U b) where U : IComparable<U> 
     {
         return a.CompareTo(b) <= 0 ? a : b;
     }

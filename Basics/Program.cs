@@ -59,6 +59,7 @@ using System.Globalization;
     //kompilator automatycznie wywoła age.toString()
     Console.WriteLine($"Wiek: {age}, waga: {weight}");
     Console.WriteLine("Wiek: " + age + ", waga: " + weight); //alternatywnie
+    Console.WriteLine($"{null}"); // "" - null traktowane jako pusty tekst
 }
 
 {
@@ -84,7 +85,7 @@ using System.Globalization;
     //typy bez aliasu
     System.Int32 age = 22; //pełny typ int bez aliasu
     age++;
-    Console.WriteLine($"age: {age}");
+    Console.WriteLine($"age: {age}"); //23
 
     //wywoływanie metod
     int x = 10;
@@ -106,11 +107,14 @@ using System.Globalization;
     var x = 10; //kompilator wie że to int
     var y = 10.5; //kompilator wie że to double
 
-    //x = "test"; //typ jest stały i niezmienny
-    //var z;  //brak inicjalizacji wartością - nielegalne
+    // x = "test"; //typ jest stały i niezmienny
+    // var z;  //brak inicjalizacji wartością - nielegalne
 
     Dictionary<string, int> listA = new Dictionary<string, int>();
     var listB = new Dictionary<string, int>(); //alternatywnie - krótszy zapis
+    Dictionary<string, int> listC = []; // target-typed new
+    Dictionary<string, int> listD = new(); // target-typed new
+    //var listE = new();  //nielegalne
 
     //var w pętlach
     foreach (KeyValuePair<string, int> item in listA) Console.WriteLine($"{item.Key}: {item.Value}");
@@ -153,7 +157,7 @@ using System.Globalization;
     //Console.WriteLine($"x: {x}"); //gdy x == null - wywołanie metody Value wyrzuci wyjątek
     //System.InvalidOperationException: Nullable object must have a value.
 
-    Nullable<int> b = null;
+    Nullable<int> b = null; //pełna składnia dla: int? b = null
     if (b.HasValue) Console.WriteLine($"b: {b.Value}");
 
     //operator ??
@@ -258,6 +262,7 @@ using System.Globalization;
     //wymagane przy dzieleniu liczb całkowitych
     int e = 15;
     int f = 4;
+    int res = e / f; //utnie końcówkę
     double result = (double)e / f;
 
     //bezpieczne castowanie
@@ -307,16 +312,17 @@ using System.Globalization;
     Console.WriteLine(d); //World 
 
     //null
-    Person e = new Person();
+    Person? e = new Person();
     e = null; //usuwamy referencję do pamięci
-    //Console.WriteLine(c.Name); //wyjątek: NullReferenceException
-    Console.WriteLine(e?.Name); //jeśli c == null - nie wywoła metody/gettera
-
+    //Console.WriteLine(e.Name); //wyjątek: NullReferenceException
+    Console.WriteLine(e?.Name); //jeśli e == null - nie wywoła metody/gettera
+    
     //porównywanie reference types
     Person f = new Person();
     Person g = new Person();
     Console.WriteLine(f == g); //false - porównuje adresy
-
+    Console.WriteLine(f.Equals(g)); //false
+    
     //porównywanie obiektów string
     string h = "test";
     string i = "test";
@@ -335,19 +341,21 @@ using System.Globalization;
     arrA[2] = 30;
 
     int[] arrB = new int[5] { 10, 20, 30, 40, 50 }; //inicjalizacja wartościami
+    //int[] arrB = [10, 20, 30, 40, 50]; //alternatywny zapis
 
     //tablice są reference type
     int[] arrC = arrB;
-    arrC[4] += 5;
-    Console.WriteLine(arrC[4]); //65
+    arrB[4] += 5;
+    Console.WriteLine(arrC[4]); //55
 
     //kopiowanie tablicy
     int[] arrD = (int[])arrA.Clone();
 
-    Console.WriteLine(arrB[3]); //40
-    Console.WriteLine(arrB.Length); // Length jest własnością tablicy
+    Console.WriteLine(arrD[3]); //40
+    Console.WriteLine(arrD.Length); // 5; Length jest własnością tablicy
 
-    string[] arrE = { "Julia", "Amelia", "Malwina" }; //skrócona kontrukcja
+    string[] arrE1 = ["Julia", "Amelia", "Malwina"]; //skrócona kontrukcja
+    string[] arrE2 = {"Julia", "Amelia", "Malwina"}; //skrócona kontrukcja
 
     //iterowanie
     for (int iter = 0; iter < arrB.Length; iter++) Console.Write($"{arrB[iter]} | ");
@@ -356,7 +364,7 @@ using System.Globalization;
     foreach (int item in arrA) Console.Write($"{item} | ");
     Console.WriteLine(); //nowa linia
 
-    //tablice wielowymiarowa / 2D / macierzowa
+    //tablica wielowymiarowa / 2D / macierzowa
     //wszystkie wiersze mają tą samą długość
     //w typie dodajemy przecinek
     int[,] matrixA = new int[2, 5]; //2 wiersze; 5 kolumn
@@ -370,7 +378,7 @@ using System.Globalization;
     //iteracja po elementach
     //wystarczy 1 foreach - tablica jest spłaszczana
     foreach (int item in matrixB) Console.Write($"{item} | ");
-    Console.WriteLine();
+    Console.WriteLine($"Len: {matrixB.Length}"); //8
 
 
     //tablice jagged
@@ -525,7 +533,7 @@ using System.Globalization;
     // int >> double
     //castowanie implicit
     int intB = 15;
-    double doubleB = intB; //15
+    double doubleB = intB; //15.0
 
     //string >> int
     //cast nie działa
@@ -561,7 +569,7 @@ using System.Globalization;
     List<int> listA = arrA.ToList();
     List<int> listB = new List<int>(arrA); //alternatywnie
 
-    //List>>arr
+//List>>arr
     //cast nie działa
     List<string> listC = new List<string>() { "A", "B", "C" };
     string[] arrB = listC.ToArray();
@@ -578,7 +586,7 @@ using System.Globalization;
     //cast nie działa
     HashSet<int> setC = new HashSet<int>() { 1, 2, 3, 4, 5 };
     List<int> listE = setC.ToList();
-    List<int> listF = new List<int>(listE); //alternatywnie
+    List<int> listF = new List<int>(setC); //alternatywnie
 
     //array>>HashSet
     //cast nie działa
@@ -601,7 +609,6 @@ using System.Globalization;
     var scoreListScores = scoresDictionary.Values.ToList();
 }
 
-
 {
     Console.WriteLine("\n\n#### kolekcje: List<T> ####\n\n");
     /* List<T>
@@ -616,10 +623,9 @@ using System.Globalization;
      * implementują IEnumerable<T> - można iterować foreach
      * implementują ICollection - Count(), Add(), Remove()
      * implementuje IList - indeksowanie [i]
-     *
      */
 
-    List<string> users = new List<string> { "Julia", "Amelia", "Malwina", "Karolina" };
+    List<string> users = new List<string> (){ "Julia", "Amelia", "Malwina", "Karolina" };
     Console.WriteLine(users[1]); //getter: Amelia
 
     users[2] = "Klaudia"; //setter
@@ -642,25 +648,27 @@ using System.Globalization;
     scores.RemoveAt(0); //usuwa na podanym indeksie
     PrintArray("List RemoveAt(): ", scores.ToArray());
 
+    //dodawanie wielu elementów naraz do listy
     scores.AddRange([1, 2, 3, 4, 5, 6, 7]);
     // scores.AddRange(new int[]{1,2,3,4,5,6,7}); //alternatywnie
     PrintArray("List AddRange(): ", scores.ToArray());
 
     scores.RemoveAll((el) => el < 10); //usuwa wszystkie wystąpienia spełniające predykat
-    PrintArray("List All(): ", scores.ToArray());
+    PrintArray("List RemoveAll(): ", scores.ToArray());
 
     scores.Insert(0, 9);
     scores.Insert(0, 8);
     scores.Insert(0, 7);
 
     //scores.Insert(10, 7); //indeks nie istnieje - wyjątek System.ArgumentOutOfRangeException
-    PrintArray("List All(): ", scores.ToArray());
+    PrintArray("List Insert(): ", scores.ToArray());
 
     Console.WriteLine($"List Contains(): {scores.Contains(9)}"); //true
 
     scores.Insert(1, 12);
     scores.Insert(3, 16);
     scores.Insert(5, 12);
+    Console.WriteLine($"List IndexOf(): {scores.IndexOf(1212)}"); //-1
     Console.WriteLine($"List IndexOf(): {scores.IndexOf(12)}"); //1
     Console.WriteLine($"List LastIndexOf(): {scores.LastIndexOf(12)}"); //6
 
@@ -763,7 +771,7 @@ using System.Globalization;
     //students.Add("Klaudia", 8); //dodanie duplikatu klucza wyrzuca wyjątek!!
     students["Klaudia"] = 10; //modyfikuje wartość w istniejącym kluczu
     students["Matylda"] = 5; //a gdy taka para nie istnieje - dodaje ją
-
+    
     Console.WriteLine(students["Amanda"]); //odczytywanie wartości
     //Console.WriteLine(students["Zuzanna"]); //wyjątek - gdy brak takiego klucza
 
@@ -825,14 +833,14 @@ using System.Globalization;
     else if (x > 7) Console.WriteLine("contidion 2");
     else Console.WriteLine("contidion 3");
 
-    //&&
+    //&& || !
     string nameA = "Amelia";
     if (nameA.Contains("a") && nameA.Length == 6) Console.WriteLine("Condition 4");
     if (nameA.Contains("b") || nameA.Length > 4) Console.WriteLine("Condition 5");
     if (!nameA.Contains("b")) Console.WriteLine("Condition 6");
 
     int n = 0;
-    //drugy człon warunku to dzielenie przez 0
+    //drugi człon warunku to dzielenie przez 0
     //brak błędu - wykonywanie zatrzymuje się na 1 warunku który zwraca false
     if (n != 0 && 10 / n > 1) Console.WriteLine("Condition 7");
 
@@ -911,7 +919,7 @@ using System.Globalization;
         case int i when i > 0:
             Console.WriteLine($"switch całkowita dodatnia: {i}");
             break;
-        case int i when i < 1:
+        case int i when i < 0:
             Console.WriteLine($"switch całkowita ujemna: {i}");
             break;
         case double d when d > 0:
@@ -1027,7 +1035,7 @@ using System.Globalization;
     employee = new { name = "Karolina", salary = 6700 };
 
     //modyfikacja ze zmianą struktury obiektu - nielegalna
-    //employee = new { name = "Julia", experience = 10 };
+    // employee = new { name = "Julia", experience = 10 };
 
     //niemodyfikowalne pola - nie można edytować pól
     //employee.name = "Alicja"; //błąd kompilacji: immutable property name
@@ -1108,7 +1116,7 @@ using System.Globalization;
 
     //ToString()
     //DateTime przeciąża metodę ToString() z Object
-    //wywołanie ToStrin() bez argumentów - wynik zależy od ustawień regionalnych, języka, itd.
+    //wywołanie ToString() bez argumentów - wynik zależy od ustawień regionalnych, języka, itd.
     Console.WriteLine($"{now:yyyy-MM-dd}");
 
 
@@ -1161,7 +1169,7 @@ using System.Globalization;
     Console.WriteLine(dateC != dateD); // true
     Console.WriteLine(dateD == dateE); // true
     Console.WriteLine(DateTime.Now > dateC); // true
-
+    Console.WriteLine(dateC.ToString(@"yyyy MMMM dd HH:mm:ss"));
     //TimeSpan
     //obiekt reprezentujący okres czasu
     TimeSpan timeSpanA = new TimeSpan(1, 2, 30, 15); // 1 dzień, 2godz, 30min, 15sek
@@ -1310,7 +1318,6 @@ using System.Globalization;
     DateTime dateTimeK = dateOnlyB.ToDateTime(new TimeOnly(12, 30));
 
     //TimeOnly
-
     TimeOnly timeOnlyA = new TimeOnly(14, 30, 0);
     Console.WriteLine($"TimeOnly: {timeOnlyA}"); //14:30
 
@@ -1327,7 +1334,7 @@ using System.Globalization;
     //lambda: (string val) => val.Length == 0
     //lambdę przypisujemy do zmiennej typu Func|Action
     //Func<> to delegat który przyjmuje od 0 do 16 parametrów i zwraca wartość
-    //Action<> t o delegat który przyjmuje od 0 do 16 parametrów i nic nie zwraca
+    //Action<> to delegat który przyjmuje od 0 do 16 parametrów i nic nie zwraca
 
     //Func<string, bool> - 1 parametr typu string oraz zwracana wartość typu bool
     Func<string, bool> czyPusty = (string val) => val.Length == 0; //skrócona postać { return val.Length == 0 }
@@ -1425,7 +1432,7 @@ using System.Globalization;
          * jest reference type (struct value type)
          * tylko pola (struct pola, petody, properties, konstructor)
          * immutable (struct mutable|immutable)
-         * stosowany jako obiekt tymczasowt
+         * stosowany jako obiekt tymczasowy
      */
     var person = new { Imie = "Paweł", Wiek = 20 };
 

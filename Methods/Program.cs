@@ -13,8 +13,7 @@
 
     Array.Reverse(arrA);
     PrintArray("Reversed: ", arrA);
-
-
+    
     string[] arrB = { "Julia", "Amelia", "Malwina", "Matylda", "Wiktoria", "Amelia" };
     Console.WriteLine(Array.IndexOf(arrB, "Amelia")); //1
     Console.WriteLine(Array.LastIndexOf(arrB, "Amelia")); //5
@@ -107,7 +106,7 @@
     //string jest immutable - zawsze zwraca zmodyfikowaną kopię
     string txtB = "text,separated,with,commas";
     PrintArray("Split(): ", txtA.Split(' ')); //[hello, world]
-    PrintArray("Split(): ", txtA.Split(',')); //[text, separated, with, commas]
+    PrintArray("Split(): ", txtB.Split(',')); //[text, separated, with, commas]
 
     //Join - static
     //string Join(string separator, string[] values)

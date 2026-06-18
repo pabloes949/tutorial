@@ -165,7 +165,7 @@ public class Product : BaseEntity
     public decimal NetPrice
     {
         get => _netPrice; //prostszy zapis
-        //get { return _netPrice; }
+        // get { return _netPrice; }
         set
         {
             if (value < 0) throw new ArgumentException("Cena netto nie może być ujemna.");
@@ -190,7 +190,7 @@ public class Product : BaseEntity
     //konstruktor BaseEntity to: protected BaseEntity(int id){...}
     //klasa nadrzędna wymaga przekazania int id
     // : base() służy do przekazywania argumentów do klasy nadrzędnej
-    // : base(id) działa jak super(id) w Java - przekazujemy argument id do klasy nadrzędnmej BaseEntity
+    // : base(id) działa jak super(id) w Java - przekazujemy argument id do klasy nadrzędnej BaseEntity
     public Product(int id, string name, decimal netPrice, decimal vatRate) : base(id)
     {
         this.Name = name;
@@ -209,8 +209,7 @@ public class Product : BaseEntity
     //używamy albo :this() albo :base()
     // :this() w konstruktorze przeciążonym który wywołuje konstruktor główny
     // :base() w konstruktorze głównym który przekazuje argumenty do konstruktora klasy nadrzędnej
-    public Product(int id, string name, decimal netPrice) :
-        this(id, name, netPrice, 0.23m) //wywołanie konstruktora głównego
+    public Product(int id, string name, decimal netPrice) : this(id, name, netPrice, 0.23m) //wywołanie konstruktora głównego
     {
         //this(id, name, netPrice, 0.23m) - nielegalne w ciele konstruktora!
         //wywołanie this() tylko w nagłówku

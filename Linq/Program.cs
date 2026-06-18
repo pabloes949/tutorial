@@ -14,18 +14,18 @@
 
    Większość kolekcji impolementuje IEnumerable: List, Array, Dictionary, HashSet, Queue, Stack
    Metody Linq również zwracają obiekt IEnumerable - co pozwala na łączenie metod w łańcuchy wywołań
-   
+
    Dwie dostępne składnie:
    1. Query syntax - podobny do SQL
    2. Lambda syntax
-   
+
    Każda metoda Linq zwraca obiekt IEnumerable, co znaczy, że można łączyć metody w łańcuchu wywołań
  */
 
 
 var students = new List<Student>
 {
-    new Student("Julia", "Nowak", DateTime.Parse("1999-03-10"), "s40392", 1, new double[] { 4, 3.5, 5, 4, 4.5 }),
+    new Student("Julia", "Nowak", DateTime.Parse("1999-03-10"), "s40392", 1, [4, 3.5, 5, 4, 4.5]),
     new Student("Kacper", "Kowalski", DateTime.Parse("2001-07-21"), "s91825", 3, new double[] { 3, 3.5, 4 }),
     new Student("Anna", "Wiśniewska", DateTime.Parse("2000-01-14"), "s15739", 4, new double[] { 4.5, 5, 4, 4.5 }),
     new Student("Michał", "Wójcik", DateTime.Parse("1998-11-02"), "s73492", 5, new double[] { 3, 3, 3.5, 4 }),
@@ -143,10 +143,10 @@ Console.WriteLine(String.Join(", ", result5a));
 /* WHERE
    Filtruje elementy - wybiera tylko te elementy które spełniają warunek
    jako parametr przyjmuje Func - in:element kolekcji; out: boolean (wynik warunku)
-   
+
    implementacja extension method .Where():
    public static IEnumerable<TSource> Where<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate)
-   
+
  */
 
 var numbers4 = new List<int> { 1, 5, 756, 23, 65, 2, 64686, 34, 456, 7, 65, 234, 4, 56875, 4, 3, 234, 2, 765 };
@@ -276,12 +276,14 @@ Console.WriteLine($"Born before 1990: {result17?.ToString() ?? "not-found"}");
 var names1 = new List<string> { };
 var result17a = names1.FirstOrDefault("Could not found any number"); //source or default value if the sequence is empty
 
+var ints1 = new List<int>() { 4, 4, 1, 3, 7 };
+var negative1 = ints1.FirstOrDefault(v => v < 0, -1);
+
 /* ANY, ALL
     .Any() zwraca true gdy tylko znajdzie pierwszy element spełniający warunek predykatu
     .Any() zwraca false gdy przeiteruje po wszystkich elementach i żaden nie spełnia warunku
     .All() zwraca false gdy tylko znajdzie pierwszy element niespełniający warunku predykatu
     .All() zwraca true gdy przeiteruje po wszystkich elementach i wszystkie spełniają warunek
-
  */
 
 var numbers6 = new List<int> { };
@@ -294,11 +296,11 @@ Console.WriteLine(result19);
 var result20 = numbers7.Any(x => x % 2 == 0);
 Console.WriteLine(result20);
 
-var result23 = numbers7.Any(x => x % 2 == 0); // .All() wymaga 1 parametru (predykat)
-Console.WriteLine(result23);
+var result23 = numbers6.All(x => x % 2 == 0); // .All() wymaga 1 parametru (predykat)
+Console.WriteLine($"All on empty list: {result23}"); //true
 
 var result24 = students.Any(s => s.Name.StartsWith('A') || s.Name.EndsWith('z'));
-Console.WriteLine(result24);
+Console.WriteLine(result24); //true
 
 var result25 = students.All(s => s.Grades.Any()); //czy wszyscy studenci mają co najmniej 1 ocenę
 Console.WriteLine(result25);
@@ -316,11 +318,11 @@ Console.WriteLine(result26);
 
 var numbers8a = new List<int> { 5, 2, 8, 1 };
 var result26a = numbers8.Count(x => x % 2 == 0); //.Count(predykat) - zlicza wystąpienia które spełniają warunek
-Console.WriteLine(result26a);
+Console.WriteLine($"Count: {result26a}"); //2
 
 
 var result27 = students.Count(s => s.BirthDate.Year > 2000);
-Console.WriteLine(result27);
+Console.WriteLine(result27); //8
 var result27a = (
     from s in students
     where s.BirthDate.Year < 2000
@@ -366,7 +368,7 @@ Console.WriteLine(String.Join(", ", result30));
 var result31 = studentsB
     .Select(s => new { Name = s.Name, Surname = s.Surname, Index = s.Index })
     .Distinct();
-Console.WriteLine(String.Join(", ", result31));
+Console.WriteLine($"Distinct na typie anonimowym: {String.Join(", ", result31)}");
 
 var a = new { Name = "Julia" };
 var b = new { Name = "Julia" };
@@ -460,6 +462,8 @@ var numbers11 = new[] { 1, 2, 3, 4, 5, 6 };
 var result40 = numbers11.GroupBy(x => x % 2);
 foreach (var group in result40) Console.WriteLine(group.Key); //wartość klucza
 
+
+
 foreach (var group in result40)
 foreach (var elem in group)
     Console.WriteLine($"Group {group.Key}: {elem}");
@@ -527,7 +531,6 @@ Console.WriteLine(String.Join(", ", result44));
 
 /* MIN, MAX, AVERAGE, SUM
     agregacje - zwracają jeden wynik z wielu elementów kolekcji
-
  */
 
 var numbers13 = new[] { 1, 2, 3, 4, 5 };
@@ -546,6 +549,11 @@ Console.WriteLine($"Sum: {result48}");
 var result49 = students.Average(s => s.BirthDate.Year);
 Console.WriteLine($"Average birth year: {result49}");
 
+var result46A = students.Min(s => s.BirthDate.Year); //zwróci int
+var result47A = students.Max(s => s.BirthDate.Year);
+Console.WriteLine($"Min: {result46A}"); 
+Console.WriteLine($"Max: {result47A}");
+
 //średnia ocen studentów
 var result50 = students
     .SelectMany(s => s.Grades)
@@ -555,7 +563,7 @@ Console.WriteLine($"Average grades: {result50}");
 var result51 = students.Select(s => new { Name = s.Name, Surname = s.Surname, Average = s.Grades.Average() });
 Console.WriteLine(String.Join(", ", result51));
 
-//najmłogszy student - bez .Min(), .Max()
+//najmłodszy student - bez .Min(), .Max()
 var result52 = students
     .OrderBy(s => s.BirthDate)
     .FirstOrDefault();
